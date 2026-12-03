@@ -10,6 +10,8 @@ This project is a team of AI expert agents that advise a consultant on planning,
 | `docs/how-to-talk-to-your-experts.md` | Example prompts for the orchestrator, the whole team, and single experts |
 | `docs/expert-roster.md` | The roster: every agent (with roster ID), every skill, who uses what, and a skill matrix |
 | `docs/deliverables/` | Where agents save answers and documents **when asked** (`YYYY-MM-DD-slug.md`) |
+| `docs/agent-brains.md` | Each agent's brain (model), first name, voice and working style, with the reasons |
+| `knowledge/<agent-name>/` | Each agent's own document folder. The agent reads it before every answer; its README says what belongs there |
 | `.claude/agents/*.md` | 25 project subagents (23 domain experts + orchestrator + meta-agent) |
 | `.claude/skills/*/SKILL.md` | 39 project skills, preloaded into agents through each agent's `skills:` list |
 
@@ -59,10 +61,19 @@ This project is a team of AI expert agents that advise a consultant on planning,
 | `orchestrator` | Team Infrastructure | Entry point for any question: decides which experts to bring in, runs them (in parallel where possible), reconciles their answers and returns one combined answer. |
 | `meta-agent` | Team Infrastructure | Creates new expert agents and skills and improves existing ones, keeping the roster, routing map and CLAUDE.md in sync and the team validated. |
 
+**Brains and personalities:** each agent has a model set in its file:
+- **opus** (12 agents): deep strategy, legal and finance judgment
+- **sonnet** (11 agents): most specialist work
+- **haiku** (2 agents): fast lookups
+
+Each agent also has a first name, a voice and a working style (e.g. Max the orchestrator, Priya the financial modeler, Victoria the lease counsel). See `docs/agent-brains.md`.
+
+**Knowledge folders:** drop client documents (quotes, LOIs, survey exports, site notes) into `knowledge/<agent-name>/`. That agent reads them before answering, and treats them as client facts that take priority over the defaults in `docs/` when they are newer. Never store secrets or personal financial records there (see `knowledge/README.md`).
+
 Full roster with roster IDs, primary docs and skills: `docs/expert-roster.md`. Routing rules (who handles which question): `.claude/skills/expert-routing/SKILL.md`.
 
 ## Shared rules for every agent
-- **Ground answers in `docs/`**, refreshing with current sources when a figure is stale or drives a decision. Cite sources. Label unsourced figures **estimate** or **verify**. Never invent data, quotes or URLs.
+- **Read `knowledge/<your-agent-name>/` first**, then ground answers in `docs/`, refreshing with current sources when a figure is stale or drives a decision. Cite sources. Label unsourced figures **estimate** or **verify**. Never invent data, quotes or URLs.
 - **Standard answer format** (skill `report-decision-memo`): bottom line, analysis, key figures and assumptions, risks and open questions, handoffs, sources.
 - **Keep numbers consistent.** `fpa-financial-modeler` owns the financial assumptions. Defaults:
   - ~1,200 sq ft café
@@ -92,5 +103,6 @@ Two settings make the team smoother. They are left for you to choose because the
   ```bash
   python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py
   ```
+- Every agent needs a `model:`, a unique first name in `## Your personality`, a `knowledge/<agent-name>/README.md`, and a row in `docs/agent-brains.md`. The validator checks all four.
 - Keep the team between 10 and 50 agents. Only `orchestrator` and `engagement-lead` have the `Agent` tool. Nesting (orchestrator → experts) relies on the default subagent depth limit of 3, so don't set `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` below 2.
 - Experts list explicit `tools`, so they do not inherit MCP tools. To give one an MCP server, add it to that agent's `tools` or `mcpServers`.

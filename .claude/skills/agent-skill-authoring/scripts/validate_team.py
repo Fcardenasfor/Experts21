@@ -150,6 +150,14 @@ for dirpath, _, files in os.walk(AGENTS_DIR):
         tools = as_list(data.get("tools"))
         if any(t == "Agent" or t.startswith("Agent(") for t in tools) and name not in AGENT_TOOLS_ALLOWED_AGENT:
             warnings.append(f"{rel(path)}: has the Agent tool; convention reserves it for {sorted(AGENT_TOOLS_ALLOWED_AGENT)}")
+        if str(data.get("model", "")) not in ("opus", "sonnet", "haiku", "fable", "inherit") and not str(data.get("model", "")).startswith("claude-"):
+            errors.append(f"{rel(path)}: set 'model' to opus, sonnet or haiku (see docs/agent-brains.md)")
+        if not os.path.isfile(os.path.join(ROOT, "knowledge", name, "README.md")):
+            errors.append(f"{rel(path)}: missing knowledge/{name}/README.md")
+        if f"knowledge/{name}/" not in body:
+            errors.append(f"{rel(path)}: system prompt must tell the agent to read knowledge/{name}/ first")
+        if "## Your personality" not in body or "Your name is" not in body:
+            errors.append(f"{rel(path)}: missing '## Your personality' section with a first name")
         if len(body.strip()) < 200:
             warnings.append(f"{rel(path)}: system prompt is very short")
         agents[name] = data
@@ -183,6 +191,18 @@ def check_mentions(path, label, names):
 
 
 check_mentions(os.path.join(ROOT, "CLAUDE.md"), "CLAUDE.md", agents)
+check_mentions(os.path.join(ROOT, "docs", "agent-brains.md"), "docs/agent-brains.md", agents)
+first_names = {}
+for nm in agents:
+    m = re.search(r"Your name is (\w+)", open(os.path.join(AGENTS_DIR, nm + ".md"), encoding="utf-8").read())
+    if m:
+        if m.group(1) in first_names:
+            errors.append(f"agents `{nm}` and `{first_names[m.group(1)]}` share the first name {m.group(1)}")
+        first_names[m.group(1)] = nm
+if os.path.isdir(os.path.join(ROOT, "knowledge")):
+    for d in os.listdir(os.path.join(ROOT, "knowledge")):
+        if os.path.isdir(os.path.join(ROOT, "knowledge", d)) and d not in agents:
+            warnings.append(f"knowledge/{d}/ has no matching agent")
 check_mentions(os.path.join(ROOT, "docs", "expert-roster.md"), "docs/expert-roster.md", list(agents) + list(skills))
 check_mentions(os.path.join(SKILLS_DIR, "expert-routing", "SKILL.md"), "expert-routing map",
                [a for a in agents if a != "orchestrator"])

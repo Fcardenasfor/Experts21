@@ -130,6 +130,14 @@ Figures are labelled as sourced, **estimate** or **verify**. Legal, tax, insuran
 
 ---
 
+## Feed your experts (knowledge folders)
+Every agent reads its own folder, `knowledge/<agent-name>/`, before answering. Drop in the documents only you have, and the answers will use them:
+- an LOI → `knowledge/lease-counsel/`
+- contractor bids → `knowledge/buildout-project-manager/` and `knowledge/fpa-financial-modeler/`
+- survey results → `knowledge/customer-insights-researcher/`
+
+Each folder's README lists what belongs there. Agents are named (Max the orchestrator, Priya on finance, Victoria on leases, …) so you can tell who said what. See [agent-brains.md](agent-brains.md).
+
 ## Good habits
 - **Start broad with the orchestrator, then go deep with one expert.** For example, after Prompt A, ask `@agent-lease-counsel` to draft the counter-proposal.
 - **Correct assumptions explicitly:** "Use $9.50 average ticket, not $9." The orchestrator passes your numbers to every expert, and `fpa-financial-modeler` keeps them consistent.

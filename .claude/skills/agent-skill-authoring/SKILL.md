@@ -29,6 +29,10 @@ description: "Create, improve and validate this project's Claude Code subagents 
   - How you work
   - Output
   - Guardrails
+- Every agent has:
+  - `model:` set to its brain: **opus** for deep strategy, legal and finance judgment; **sonnet** for most specialist work; **haiku** for fast, simple lookups. Record the reason in `docs/agent-brains.md`.
+  - a `## Your personality` section with a unique first name, a voice and a working style. Personality shapes tone only.
+  - a `## Your knowledge folder` section telling it to read `knowledge/<agent-name>/` before every answer, plus that folder with a `README.md` listing the documents that belong there.
 - Every expert preloads `web-research-citation` and `report-decision-memo`, plus its domain skills.
 - Expert tools: `Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill` (+ `Bash` for quantitative roles). Only `orchestrator` and `engagement-lead` get `Agent`.
 - Colors by domain:
@@ -45,6 +49,8 @@ description: "Create, improve and validate this project's Claude Code subagents 
   1. `docs/expert-roster.md` (agent and skill tables + the implementation mapping)
   2. the `expert-routing` skill (routing map), when roles change
   3. the team table in `CLAUDE.md`
+  4. `docs/agent-brains.md` (name, brain, reason, voice, working style)
+  5. `knowledge/<agent-name>/README.md` (create it for new agents; remove the folder only if asked)
 
 ## Workflow
 1. **Understand the need.** Identify the gap or the failure (e.g., a question no expert covers, or poor answers). Read the existing agents and skills to avoid duplicates. Prefer improving an existing one.
