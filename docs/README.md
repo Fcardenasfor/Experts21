@@ -16,6 +16,7 @@ Background research on opening an independent **specialty coffee shop in Miami, 
 | 6 | [06-staffing.md](06-staffing.md) | Roles, wages, minimum wage schedule, scheduling, training, retention | Operations/HR |
 | 7 | [07-marketing.md](07-marketing.md) | Brand positioning, launch plan, social, community, loyalty, bilingual | Marketing |
 | 8 | [08-risks.md](08-risks.md) | Biggest risks ranked, with mitigations and early-warning signs | All agents |
+| — | [expert-roster.md](expert-roster.md) | The 23 expert agents (one-line job descriptions) and 37 skills, showing which agents use each skill | Engagement Lead / agent builders |
 
 ## Key takeaways (one-minute version)
 
