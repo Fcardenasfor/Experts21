@@ -17,6 +17,7 @@ Background research on opening an independent **specialty coffee shop in Miami, 
 | 7 | [07-marketing.md](07-marketing.md) | Brand positioning, launch plan, social, community, loyalty, bilingual | Marketing |
 | 8 | [08-risks.md](08-risks.md) | Biggest risks ranked, with mitigations and early-warning signs | All agents |
 | — | [expert-roster.md](expert-roster.md) | The 25 agents (23 experts + orchestrator + meta-agent) and 39 skills, showing which agents use each skill. Built in `.claude/` (see `CLAUDE.md`) | Orchestrator, meta-agent |
+| — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts: asking the whole team, the orchestrator, or one expert | You |
 | — | [deliverables/](deliverables/) | Saved outputs from the agents | All agents |
 
 ## Key takeaways (one-minute version)

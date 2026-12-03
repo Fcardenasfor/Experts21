@@ -7,6 +7,7 @@ This project is a team of AI expert agents that advise a consultant on planning,
 |---|---|
 | `docs/README.md` | Research index and **key takeaways**. Read this first |
 | `docs/01-…08-*.md` | Research by topic: market, customers, competitors, costs, permits, staffing, marketing, risks |
+| `docs/how-to-talk-to-your-experts.md` | Example prompts for the orchestrator, the whole team, and single experts |
 | `docs/expert-roster.md` | The roster: every agent (with roster ID), every skill, who uses what, and a skill matrix |
 | `docs/deliverables/` | Where agents save answers and documents **when asked** (`YYYY-MM-DD-slug.md`) |
 | `.claude/agents/*.md` | 25 project subagents (23 domain experts + orchestrator + meta-agent) |
