@@ -12,6 +12,9 @@ This project is a team of AI expert agents that advise a consultant on planning,
 | `docs/deliverables/` | Where agents save answers and documents **when asked** (`YYYY-MM-DD-slug.md`) |
 | `docs/agent-brains.md` | Each agent's brain (model), first name, voice and working style, with the reasons |
 | `knowledge/<agent-name>/` | Each agent's own document folder. The agent reads it before every answer; its README says what belongs there |
+| `web/` + `netlify.toml` | React web app to chat with any agent or the whole team. Built from `.claude/` and `knowledge/` at build time; Claude calls run in Netlify Functions. Deploy steps in `web/README.md` |
+| `sdk/` | Agent SDK script that asks Nadia (accounting-tax-advisor) a question from the command line |
+| `exports/` | Standalone Claude skill packages (e.g. `accounting-tax-advisor.zip`) |
 | `.claude/agents/*.md` | 25 project subagents (23 domain experts + orchestrator + meta-agent) |
 | `.claude/skills/*/SKILL.md` | 39 project skills, preloaded into agents through each agent's `skills:` list |
 

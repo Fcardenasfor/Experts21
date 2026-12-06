@@ -1,0 +1,28 @@
+{
+  "name": "experts21-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web app to talk to the Miami coffee shop expert team. Claude calls run in Netlify Functions.",
+  "scripts": {
+    "agents": "node scripts/build-agents.mjs",
+    "dev": "node scripts/build-agents.mjs && vite",
+    "build": "node scripts/build-agents.mjs && vite build && node scripts/check-bundle.mjs",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}

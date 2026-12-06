@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.netlify/
+# Generated at build time from .claude/agents, .claude/skills, knowledge/ and docs/
+src/generated/
+netlify/lib/agents.server.generated.mjs
+.env
+.env.*

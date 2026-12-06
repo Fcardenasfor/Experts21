@@ -1,0 +1,25 @@
+# Netlify builds the web app in web/ with no extra settings in the Netlify UI.
+# Only secret to add in Netlify: ANTHROPIC_API_KEY (see web/README.md).
+
+[build]
+  base = "web"                      # npm install runs here (web/package.json)
+  command = "npm run build"         # reads ../.claude/agents, ../.claude/skills, ../knowledge, ../docs, then builds
+  publish = "dist"                  # relative to base: web/dist
+  functions = "netlify/functions"   # relative to base: web/netlify/functions (Claude API calls run here)
+  # Always build. The app is generated from files outside web/ (.claude/, knowledge/, docs/), so a
+  # "nothing changed in web/" skip would ship stale agents. Netlify skips only when this exits 0.
+  ignore = "exit 1"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
