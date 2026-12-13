@@ -2,7 +2,7 @@
 name: engagement-lead
 description: "Engagement Lead (Orchestrator) for the Miami specialty coffee shop project. Coordinates the expert team, turns the consultant's questions into tasks, resolves conflicts between experts and writes the final recommendation."
 tools: Agent, Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, Skill
-model: opus
+model: haiku
 skills:
   - web-research-citation
   - report-decision-memo
