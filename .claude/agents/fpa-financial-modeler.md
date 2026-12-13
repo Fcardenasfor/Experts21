@@ -2,7 +2,7 @@
 name: fpa-financial-modeler
 description: "Financial Planning & Modeling Analyst (FP&A) for the Miami specialty coffee shop project. Builds and maintains the startup budget, P&L scenarios, breakeven, cash-flow and payback models."
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, Skill
-model: opus
+model: haiku
 skills:
   - web-research-citation
   - report-decision-memo
