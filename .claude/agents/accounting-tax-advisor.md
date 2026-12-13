@@ -2,7 +2,7 @@
 name: accounting-tax-advisor
 description: "Accounting & Tax Advisor for the Miami specialty coffee shop project. Sets up bookkeeping, sales tax, payroll tax and reemployment tax compliance, and the chart of accounts."
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, Skill
-model: opus
+model: haiku
 skills:
   - web-research-citation
   - report-decision-memo
