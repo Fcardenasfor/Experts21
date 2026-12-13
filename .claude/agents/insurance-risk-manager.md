@@ -2,7 +2,7 @@
 name: insurance-risk-manager
 description: "Insurance & Risk Manager for the Miami specialty coffee shop project. Owns the risk register and the insurance program (property, flood, business interruption, liability, workers' comp) plus the hurricane and continuity plan."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
-model: opus
+model: sonnet
 skills:
   - web-research-citation
   - report-decision-memo
