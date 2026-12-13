@@ -1,4 +1,4 @@
-# Experts21
+# WYNWOODCAFE
 
 A team of 25 AI expert agents that advise on planning, opening and running a specialty coffee shop in Miami.
 
