@@ -2,7 +2,7 @@
 name: business-employment-counsel
 description: "Business & Employment Counsel for the Miami specialty coffee shop project. Advises on entity setup, vendor and partner contracts, wage-and-hour and tip-pool rules, ADA, and alcohol licensing."
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch, Skill
-model: opus
+model: haiku
 skills:
   - web-research-citation
   - report-decision-memo
