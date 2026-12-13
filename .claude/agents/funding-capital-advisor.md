@@ -2,7 +2,7 @@
 name: funding-capital-advisor
 description: "Funding & Capital Advisor for the Miami specialty coffee shop project. Structures the capital plan (SBA 7(a), equipment financing, investors) and prepares lender and investor materials."
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch, Skill
-model: opus
+model: sonnet
 skills:
   - web-research-citation
   - report-decision-memo
